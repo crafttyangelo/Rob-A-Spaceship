@@ -4958,6 +4958,47 @@ PrefabInstance:
       value: 81.168
       objectReference: {fileID: 0}
     - target: {fileID: 8566720703875505734, guid: 7afa1fd3f1282f440a649292b148269e, type: 3}
+    - target: {fileID: 8280994871269136716, guid: 360c10f8f058f3d49ae7c675d9f2488c, type: 3}
+      propertyPath: m_Name
+      value: Alien Gadget MandG
+      objectReference: {fileID: 0}
+    - target: {fileID: 8766204282021364726, guid: 360c10f8f058f3d49ae7c675d9f2488c, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.8304545
+      objectReference: {fileID: 0}
+    - target: {fileID: 8766204282021364726, guid: 360c10f8f058f3d49ae7c675d9f2488c, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.33405304
+      objectReference: {fileID: 0}
+    - target: {fileID: 8766204282021364726, guid: 360c10f8f058f3d49ae7c675d9f2488c, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 3.868593
+      objectReference: {fileID: 0}
+    - target: {fileID: 8766204282021364726, guid: 360c10f8f058f3d49ae7c675d9f2488c, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8766204282021364726, guid: 360c10f8f058f3d49ae7c675d9f2488c, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8766204282021364726, guid: 360c10f8f058f3d49ae7c675d9f2488c, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8766204282021364726, guid: 360c10f8f058f3d49ae7c675d9f2488c, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8766204282021364726, guid: 360c10f8f058f3d49ae7c675d9f2488c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8766204282021364726, guid: 360c10f8f058f3d49ae7c675d9f2488c, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8766204282021364726, guid: 360c10f8f058f3d49ae7c675d9f2488c, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
@@ -4984,3 +5025,5 @@ SceneRoots:
   - {fileID: 1411529750}
   - {fileID: 1236321919}
   - {fileID: 1002632996}
+  - {fileID: 876278824}
+  - {fileID: 8569427372030797715}
