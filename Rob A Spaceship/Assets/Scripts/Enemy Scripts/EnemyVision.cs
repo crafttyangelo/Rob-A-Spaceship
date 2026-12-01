@@ -1,29 +1,41 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
+using UnityEngine.UI;
+using TMPro;
 
 public class EnemyVision : MonoBehaviour
 {
     [Header("Vision Cone")]
-    public Transform player;                 //drag the player capsule here
-    public float viewDistance = 8f;          //how far the enemy can see
+    public Transform player;
+    public float viewDistance = 8f;
     [Range(1f, 180f)]
-    public float viewAngle = 60f;            //total cone angle in degrees
-    public float eyeHeight = 1f;             //raycast origin height above the enemy's pivot
-    public LayerMask obstacleMask;           //walls/objects that block vision (NOT the player or enemy)
+    public float viewAngle = 60f;
+    public float eyeHeight = 1f;
+    public LayerMask obstacleMask;
 
     [Header("Detection")]
-    public float timeToLose = 2f;            //seconds in view before losing
-    public float cooldownSpeed = 1f;         //how fast the timer drains when out of sight
-
+    public float timeToLose = 2f;
+    public float cooldownSpeed = 1f;
     private float detectionTimer = 0f;
-
     public Animator transition;
     private bool isLosing = false;
 
+    [Header("Popup")]
+    [SerializeField] private GameObject popup;
+    [SerializeField] private Slider progressBar;
+    [SerializeField] private TMP_Text popupText;
+    [SerializeField] private Vector3 popupOffset = new Vector3(0f, 1f, 1f);
+
+    //hides dection popup at the start
+    void Start()
+    {
+        if (popup != null) popup.SetActive(false);
+    }
+
     void Update()
     {
-        if (player == null) return;
+        if (player == null || isLosing) return;
 
         if (CanSeePlayer())
         {
@@ -32,7 +44,9 @@ public class EnemyVision : MonoBehaviour
             if (detectionTimer >= timeToLose)
             {
                 isLosing = true;
+                ShowCaught();
                 StartCoroutine(LoadLossScreen());
+                return;
             }
         }
         else
@@ -40,7 +54,39 @@ public class EnemyVision : MonoBehaviour
             //slowly forgets the player if they escape
             detectionTimer = Mathf.Max(0f, detectionTimer - cooldownSpeed * Time.deltaTime);
         }
+
+        UpdatePopup();
     }
+
+    void UpdatePopup()
+    {
+        if (popup == null) return;
+
+        bool show = detectionTimer > 0f;
+        popup.SetActive(show);
+        if (!show) return;
+
+        popupText.text = "Detecting...";
+        progressBar.value = detectionTimer / timeToLose;
+    }
+
+    void ShowCaught()
+    {
+        if (popup == null) return;
+
+        popup.SetActive(true);
+        popupText.text = "Caught!";
+        progressBar.value = 1f;
+    }
+
+    void LateUpdate()
+    {
+        if (popup == null) return;
+
+        popup.transform.position = transform.position + popupOffset;
+        popup.transform.rotation = Quaternion.Euler(90f, 0f, 0f);
+    }
+
     //Gives transition for changing scenes when caught.
     IEnumerator LoadLossScreen()
     {
@@ -57,28 +103,25 @@ public class EnemyVision : MonoBehaviour
     {
         Vector3 eyePos = transform.position + Vector3.up * eyeHeight;
         Vector3 toPlayer = player.position - transform.position;
-        toPlayer.y = 0f; // flatten so height differences don't affect the angle
+        toPlayer.y = 0f; 
 
-        // 1. Distance check
+        
         if (toPlayer.magnitude > viewDistance) return false;
 
-        // 2. Angle check (is the player inside the cone?)
         float angle = Vector3.Angle(transform.forward, toPlayer);
         if (angle > viewAngle * 0.5f) return false;
 
-        // 3. Line of sight check (is a wall in the way?)
+        //Makes it so they cant see through walls
         Vector3 targetPos = player.position + Vector3.up * eyeHeight;
         Vector3 dir = targetPos - eyePos;
         if (Physics.Raycast(eyePos, dir.normalized, out RaycastHit hit, viewDistance, obstacleMask))
         {
-            // something blocking was hit before reaching the player
             return false;
         }
 
         return true;
     }
 
-    // Draws the cone in the Scene view so you can tune it
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;
@@ -88,4 +131,5 @@ public class EnemyVision : MonoBehaviour
         Gizmos.DrawRay(transform.position, right * viewDistance);
         Gizmos.DrawWireSphere(transform.position, viewDistance);
     }
+
 }

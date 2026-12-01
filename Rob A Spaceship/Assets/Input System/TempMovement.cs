@@ -45,10 +45,6 @@ public class TempMovement : MonoBehaviour
         velocity *= Time.fixedDeltaTime;
         //Move
         rb.MovePosition(rb.position + velocity);
-
-        Debug.Log("direction: " + direction);
-        Debug.Log("Velocity: " + velocity);
-        Debug.Log("RB Position: " + rb.position);
     }
 
     private void OnDrawGizmos()

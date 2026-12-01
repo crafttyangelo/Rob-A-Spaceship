@@ -9,12 +9,10 @@ public class GadgetPickup : MonoBehaviour
     private const int GadgetValue = 250;
 
     [SerializeField] private GameObject gadget;
-    [SerializeField] private Text moneyText;
     [SerializeField] private Text pickupMessage;
     [SerializeField] private AudioSource pickupSound;
 
     private InputAction interact;
-    private int money;
 
     private void Start()
     {
@@ -31,8 +29,7 @@ public class GadgetPickup : MonoBehaviour
             return;
 
         gadget.SetActive(false);
-        money += GadgetValue;
-        moneyText.text = $"Money: ${money}";
+        Stealable.totalMoney += GadgetValue;
         pickupSound.Play();
         StartCoroutine(ShowPickupMessage());
     }
