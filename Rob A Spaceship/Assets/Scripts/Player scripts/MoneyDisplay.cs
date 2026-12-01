@@ -13,6 +13,7 @@ public class MoneyDisplay : MonoBehaviour
     void Awake()
     {
         MoneyGoal = moneyGoal;
+        Stealable.totalMoney = 0;
     }
 
     void Update()
