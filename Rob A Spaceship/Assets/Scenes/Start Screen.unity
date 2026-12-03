@@ -8112,6 +8112,10 @@ PrefabInstance:
       propertyPath: fader
       value: 
       objectReference: {fileID: 188949442}
+    - target: {fileID: 6129293846412785816, guid: ca87f43761979ae4aabb1c1830e8f44c, type: 3}
+      propertyPath: gameScene
+      value: Level Design Scene
+      objectReference: {fileID: 0}
     - target: {fileID: 7325439890750022137, guid: ca87f43761979ae4aabb1c1830e8f44c, type: 3}
       propertyPath: m_Pivot.x
       value: 0
