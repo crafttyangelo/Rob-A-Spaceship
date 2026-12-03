@@ -114,7 +114,7 @@ public class EnemyVision : MonoBehaviour
         //Makes it so they cant see through walls
         Vector3 targetPos = player.position + Vector3.up * eyeHeight;
         Vector3 dir = targetPos - eyePos;
-        if (Physics.Raycast(eyePos, dir.normalized, out RaycastHit hit, viewDistance, obstacleMask))
+        if (Physics.Raycast(eyePos, dir.normalized, dir.magnitude, obstacleMask, QueryTriggerInteraction.Collide))
         {
             return false;
         }
