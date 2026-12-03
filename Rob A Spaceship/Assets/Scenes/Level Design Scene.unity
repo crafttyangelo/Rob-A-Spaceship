@@ -7844,7 +7844,7 @@ GameObject:
   - component: {fileID: 1101083319}
   - component: {fileID: 1101083318}
   - component: {fileID: 1101083317}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14844,7 +14844,7 @@ GameObject:
   - component: {fileID: 1440324721}
   - component: {fileID: 1440324720}
   - component: {fileID: 1440324719}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17256,7 +17256,7 @@ GameObject:
   - component: {fileID: 1768540239}
   - component: {fileID: 1768540238}
   - component: {fileID: 1768540237}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29444,6 +29444,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 6
       objectReference: {fileID: 0}
+    - target: {fileID: -8391222552659086748, guid: 659aea2ebd5074b64af0cca4b3af5f8c, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: -7851665990969849885, guid: 659aea2ebd5074b64af0cca4b3af5f8c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -29543,6 +29547,10 @@ PrefabInstance:
     - target: {fileID: -4905435983958032204, guid: 659aea2ebd5074b64af0cca4b3af5f8c, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -4683669308469848369, guid: 659aea2ebd5074b64af0cca4b3af5f8c, type: 3}
+      propertyPath: m_StaticShadowCaster
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -4683669308469848369, guid: 659aea2ebd5074b64af0cca4b3af5f8c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
@@ -29715,6 +29723,10 @@ PrefabInstance:
     - target: {fileID: -1122190021727338271, guid: 659aea2ebd5074b64af0cca4b3af5f8c, type: 3}
       propertyPath: m_Layer
       value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -808966925217029657, guid: 659aea2ebd5074b64af0cca4b3af5f8c, type: 3}
+      propertyPath: m_Convex
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -778371858862208867, guid: 659aea2ebd5074b64af0cca4b3af5f8c, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
