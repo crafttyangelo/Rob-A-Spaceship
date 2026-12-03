@@ -27,6 +27,10 @@ public class EnemyVision : MonoBehaviour
     [SerializeField] private TMP_Text popupText;
     [SerializeField] private Vector3 popupOffset = new Vector3(0f, 1f, 1f);
 
+    [Header("Close Range")]
+    public float closeRange = 2f;
+    private float distanceToPlayer;
+
     //hides dection popup at the start
     void Start()
     {
@@ -39,7 +43,14 @@ public class EnemyVision : MonoBehaviour
 
         if (CanSeePlayer())
         {
+            if (distanceToPlayer <= closeRange)
+        {
+            detectionTimer = timeToLose;   //instantly caught
+        }
+        else
+        {
             detectionTimer += Time.deltaTime;
+        }
 
             if (detectionTimer >= timeToLose)
             {
@@ -104,12 +115,16 @@ public class EnemyVision : MonoBehaviour
         Vector3 eyePos = transform.position + Vector3.up * eyeHeight;
         Vector3 toPlayer = player.position - transform.position;
         toPlayer.y = 0f; 
-
         
-        if (toPlayer.magnitude > viewDistance) return false;
+        distanceToPlayer = toPlayer.magnitude;
 
-        float angle = Vector3.Angle(transform.forward, toPlayer);
-        if (angle > viewAngle * 0.5f) return false;
+        if (distanceToPlayer > viewDistance) return false;
+
+        if (distanceToPlayer > closeRange)
+        {
+            float angle = Vector3.Angle(transform.forward, toPlayer);
+            if (angle > viewAngle * 0.5f) return false;
+        }
 
         //Makes it so they cant see through walls
         Vector3 targetPos = player.position + Vector3.up * eyeHeight;
@@ -130,6 +145,9 @@ public class EnemyVision : MonoBehaviour
         Gizmos.DrawRay(transform.position, left * viewDistance);
         Gizmos.DrawRay(transform.position, right * viewDistance);
         Gizmos.DrawWireSphere(transform.position, viewDistance);
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, closeRange);
     }
+
 
 }
